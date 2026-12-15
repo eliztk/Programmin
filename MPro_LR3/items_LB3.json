@@ -1,0 +1,56 @@
+[
+    {
+        "id": 101,
+        "name": "The Hobbit",
+        "description": "A fantasy adventure about the journey of Bilbo Baggins.",
+        "department": "Fantasy",
+        "author": "J.R.R. Tolkien",
+        "price": 450,
+        "isbn": "9780547928227"
+    },
+    {
+        "id": 102,
+        "name": "Harry Potter and the Philosopher's Stone",
+        "description": "A young wizard discovers his magical abilities.",
+        "department": "Fantasy",
+        "author": "J.K. Rowling",
+        "price": 520,
+        "isbn": "9780747532699"
+    },
+    {
+        "id": 103,
+        "name": "Murder on the Orient Express",
+        "description": "A detective investigates a mysterious murder on a train.",
+        "department": "Detective",
+        "author": "Agatha Christie",
+        "price": 390,
+        "isbn": "9780062693662"
+    },
+    {
+        "id": 104,
+        "name": "Dune",
+        "description": "A science fiction story about politics and survival on a desert planet.",
+        "department": "Science Fiction",
+        "author": "Frank Herbert",
+        "price": 580,
+        "isbn": "9780441172719"
+    },
+    {
+        "id": 105,
+        "name": "Pride and Prejudice",
+        "description": "A classic novel about love, relationships and social expectations.",
+        "department": "Fiction",
+        "author": "Jane Austen",
+        "price": 350,
+        "isbn": "9780141439518"
+    },
+    {
+        "id": 106,
+        "name": "The Little Prince",
+        "description": "A philosophical tale about friendship and human nature.",
+        "department": "Fiction",
+        "author": "Antoine de Saint-Exupery",
+        "price": 300,
+        "isbn": "9780156012195"
+    }
+]
