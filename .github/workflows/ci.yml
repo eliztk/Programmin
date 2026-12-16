@@ -37,17 +37,17 @@ jobs:
       - name: Check coverage
         run: |
           TOTAL=$(coverage report --format=total)
-          echo "Coverage: ${TOTAL}% (minimum 90%)"
+          echo "Coverage: ${TOTAL}% (minimum 98%)"
 
           {
-            echo "### Test coverage: ${TOTAL}% (minimum 90%)"
+            echo "### Test coverage: ${TOTAL}% (minimum 98%)"
             echo '```'
             coverage report
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-          if [ "$TOTAL" -lt 90 ]; then
-            echo "::error title=Insufficient coverage::Coverage ${TOTAL}% is below 90%"
+          if [ "$TOTAL" -lt 98 ]; then
+            echo "::error title=Insufficient coverage::Coverage ${TOTAL}% is below 98%"
             exit 1
           fi
 
