@@ -52,14 +52,12 @@ jobs:
             exit 1
           fi
 
-      - name: Upload test reports
+           - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: test-reports
-          path: |
-            EchoServer_C/coverage.xml
-            EchoServer_C/junit.xml
+          path: EchoServer_C/coverage.xml
 
           path: |
             coverage.xml
