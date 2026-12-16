@@ -57,5 +57,5 @@ jobs:
         with:
           name: test-reports
           path: |
-            EchoServer_C/coverage.xml
-            EchoServer_C/junit.xml
+            EchoServer_CI/coverage.xml
+            EchoServer_CI/junit.xml
