@@ -50,7 +50,7 @@ jobs:
             echo "::error title=Insufficient coverage::Coverage ${TOTAL}% is below 90%"
             exit 1
           fi
-    
+
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v7
@@ -59,6 +59,3 @@ jobs:
           path: |
             EchoServer_C/coverage.xml
             EchoServer_C/junit.xml
-          path: |
-            coverage.xml
-            junit.xml
