@@ -1,0 +1,66 @@
+
+name: Echo Server CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Run tests and check coverage
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: EchoServer_C
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: EchoServer_C/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run tests
+        run: |
+          pytest --cov=server --cov-report=term-missing --cov-report=xml --junitxml=junit.xml
+
+      - name: Check coverage
+        run: |
+          TOTAL=$(coverage report --format=total)
+          echo "Coverage: ${TOTAL}% (minimum 90%)"
+
+          {
+            echo "### Test coverage: ${TOTAL}% (minimum 90%)"
+            echo '```'
+            coverage report
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$TOTAL" -lt 90 ]; then
+            echo "::error title=Insufficient coverage::Coverage ${TOTAL}% is below 90%"
+            exit 1
+          fi
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: |
+            EchoServer_C/coverage.xml
+            EchoServer_C/junit.xml
+
+          path: |
+            coverage.xml
+            junit.xml
