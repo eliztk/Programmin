@@ -124,6 +124,3 @@ def test_main_error():
     with patch("server.start_server", side_effect=OSError):
         with pytest.raises(OSError):
             server.main()
-
-def test_intentional_failure():
-    assert 1 == 2
