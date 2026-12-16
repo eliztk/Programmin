@@ -12,7 +12,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: EchoServer_C
+        working-directory: EchoServer_CI
 
     steps:
       - name: Checkout repository
@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-          cache-dependency-path: EchoServer_C/requirements.txt
+          cache-dependency-path: EchoServer_CI/requirements.txt
 
       - name: Install dependencies
         run: |
